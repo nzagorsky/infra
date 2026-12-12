@@ -22,15 +22,28 @@ spec:
         runAsNonRoot: true
         runAsUser: 1000
         runAsGroup: 1000
+        fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
-      containers:
-        - name: homepage
-          image: ghcr.io/gethomepage/homepage:v2.10.0
-          securityContext:
+      initContainers:
+        # Homepage creates missing integration config files as they are needed.
+        - name: seed-config
+          image: &homepageImage ghcr.io/gethomepage/homepage:v2.10.0
+          command: ["/bin/sh", "-ec", "cp -L /config-source/* /app/config/"]
+          securityContext: &homepageSecurity
             allowPrivilegeEscalation: false
             capabilities:
               drop: ["ALL"]
+          volumeMounts:
+            - name: config-source
+              mountPath: /config-source
+              readOnly: true
+            - name: config
+              mountPath: /app/config
+      containers:
+        - name: homepage
+          image: *homepageImage
+          securityContext: *homepageSecurity
           env:
             - name: HOMEPAGE_ALLOWED_HOSTS
               value: dash.home.${BASE_DOMAIN:=example.com}
@@ -67,9 +80,10 @@ spec:
           volumeMounts:
             - name: config
               mountPath: /app/config
-              readOnly: true
       volumes:
         - name: config
+          emptyDir: {}
+        - name: config-source
           configMap:
             name: homepage-config
 ---
