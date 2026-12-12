@@ -42,7 +42,7 @@ spec:
     spec:
       containers:
         - name: jellyfin
-          image: lscr.io/linuxserver/jellyfin:10.11.6
+          image: lscr.io/linuxserver/jellyfin:10.11.11
           imagePullPolicy: IfNotPresent
           env:
             - name: PUID

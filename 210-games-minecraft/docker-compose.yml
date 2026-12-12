@@ -2,7 +2,7 @@ services:
   restore-backup:
     container_name: "restore_mc"
     # Same image as mc, but any base image with bash and tar will work
-    image: itzg/mc-backup
+    image: itzg/mc-backup:2026.11.2
     restart: "no"
     depends_on:
       - s3fs
@@ -13,7 +13,7 @@ services:
 
   backups:
     container_name: minecraft_backup
-    image: itzg/mc-backup
+    image: itzg/mc-backup:2026.11.2
     depends_on:
       minecraft:
         condition: service_healthy
@@ -28,7 +28,7 @@ services:
 
   minecraft:
     container_name: minecraft
-    image: itzg/minecraft-server:2026.6.1-java21
+    image: itzg/minecraft-server:2026.11.1-java21
     tty: true
     stdin_open: true
     restart: unless-stopped
@@ -43,7 +43,7 @@ services:
       EULA: "TRUE"
       MOD_PLATFORM: MODRINTH
       # https://modrinth.com/modpack/sop/
-      MODRINTH_MODPACK: "https://modrinth.com/modpack/sop/version/1.21.11-3.1.1"
+      MODRINTH_MODPACK: "https://modrinth.com/modpack/sop/version/1.21.11-3.1.2"
 
       VIEW_DISTANCE: 48
       ONLINE_MODE: "TRUE"
@@ -79,7 +79,7 @@ services:
 
   playit:
     container_name: playit
-    image: ghcr.io/playit-cloud/playit-agent:0.17
+    image: ghcr.io/playit-cloud/playit-agent:2.0.2
     network_mode: host
     environment:
       SECRET_KEY: "${MINECRAFT_PLAYIT_SECRET?MINECRAFT_PLAYIT_SECRET is required}"

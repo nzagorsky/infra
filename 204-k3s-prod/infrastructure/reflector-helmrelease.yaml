@@ -13,7 +13,7 @@ spec:
         kind: HelmRepository
         name: emberstack
         namespace: flux-system
-      version: "7.1.286"
+      version: "10.0.81"
   install:
     createNamespace: true
     remediation:

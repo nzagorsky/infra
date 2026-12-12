@@ -79,7 +79,6 @@ data:
     outgoing:
       request_timeout: 4.0
       pool_connections: 200
-      pool_maxsize: 50
       proxies:
         all://:
           - http://gluetun-proxy.gluetun.svc.cluster.local:8888
@@ -102,7 +101,7 @@ spec:
     spec:
       containers:
         - name: searxng
-          image: docker.io/searxng/searxng:2026.4.6-e12b722dd
+          image: docker.io/searxng/searxng:2026.11.26-b5605b8f2
           imagePullPolicy: IfNotPresent
           env:
             - name: SEARXNG_BASE_URL

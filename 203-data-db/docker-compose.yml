@@ -14,7 +14,7 @@ services:
       CUSTOM_LOOKUP_CMD: "ip route get 1.1.1.1 | awk '{print $7; exit}'"
 
   postgres:
-    image: "postgres:18.3"
+    image: "postgres:18.7"
     container_name: postgres
     restart: unless-stopped
     ports:
@@ -27,7 +27,7 @@ services:
       - postgres_data:/var/lib/postgresql
 
   opensearch:
-    image: opensearchproject/opensearch:3.7.0
+    image: opensearchproject/opensearch:3.10.0
     container_name: opensearch
     restart: unless-stopped
     ports:
@@ -49,7 +49,7 @@ services:
       - opensearch_data:/usr/share/opensearch/data
 
   opensearch-dashboards:
-    image: opensearchproject/opensearch-dashboards:3.7.0
+    image: opensearchproject/opensearch-dashboards:3.10.0
     container_name: opensearch-dashboards
     restart: unless-stopped
     depends_on:
@@ -60,7 +60,7 @@ services:
       - SERVER_HOST=0.0.0.0
 
   caddy:
-    image: ghcr.io/caddy-dns/cloudflare:latest
+    image: ghcr.io/caddy-dns/cloudflare:v0.2.4
     container_name: caddy
     restart: unless-stopped
     depends_on:

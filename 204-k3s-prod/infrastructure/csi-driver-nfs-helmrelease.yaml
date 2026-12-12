@@ -13,7 +13,7 @@ spec:
         kind: HelmRepository
         name: csi-driver-nfs
         namespace: flux-system
-      version: "v4.12.0"
+      version: "4.13.6"
   install:
     remediation:
       retries: 3
