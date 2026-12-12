@@ -65,7 +65,7 @@ services:
       - SERVER_HOST=0.0.0.0
 
   redis:
-    image: redis:8.6.10-alpine
+    image: redis:8.12.0-alpine
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes"]
     volumes:
