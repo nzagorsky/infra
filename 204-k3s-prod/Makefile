@@ -58,6 +58,7 @@ cluster-vars:
 	kubectl -n flux-system create configmap cluster-vars \
 		--from-literal=BASE_DOMAIN="$$BASE_DOMAIN" \
 		--from-literal=ACME_EMAIL="$$ACME_EMAIL" \
+		--from-literal=MINECRAFT_STATUS_ADDRESS="$${MINECRAFT_STATUS_ADDRESS:-$${MINECRAFT_HOST:-minecraft.invalid}:25565}" \
 		--dry-run=client -o yaml | kubectl apply -f -
 	kubectl patch storageclass local-path -p '{"metadata": {"annotations":{"storageclass.kubernetes.io/is-default-class":"false"}}}'
 

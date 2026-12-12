@@ -1,0 +1,64 @@
+- Media:
+    - Jellyfin:
+        icon: jellyfin.png
+        href: &jellyfin https://jellyfin.home.{{HOMEPAGE_VAR_BASE_DOMAIN}}
+        siteMonitor: *jellyfin
+    - Seerr:
+        icon: seerr.png
+        href: &seerr https://seerr.home.{{HOMEPAGE_VAR_BASE_DOMAIN}}
+        siteMonitor: *seerr
+    - Sonarr:
+        icon: sonarr.png
+        href: &sonarr https://sonarr.home.{{HOMEPAGE_VAR_BASE_DOMAIN}}
+        siteMonitor: *sonarr
+    - Radarr:
+        icon: radarr.png
+        href: &radarr https://radarr.home.{{HOMEPAGE_VAR_BASE_DOMAIN}}
+        siteMonitor: *radarr
+    - Lidarr:
+        icon: lidarr.png
+        href: &lidarr https://lidarr.home.{{HOMEPAGE_VAR_BASE_DOMAIN}}
+        siteMonitor: *lidarr
+    - Prowlarr:
+        icon: prowlarr.png
+        href: &prowlarr https://prowlarr.home.{{HOMEPAGE_VAR_BASE_DOMAIN}}
+        siteMonitor: *prowlarr
+    - Transmission:
+        icon: transmission.png
+        href: &transmission https://transmission.home.{{HOMEPAGE_VAR_BASE_DOMAIN}}
+        siteMonitor: *transmission
+- Search & Data:
+    - SearXNG:
+        icon: searxng.png
+        href: &searxng https://search.home.{{HOMEPAGE_VAR_BASE_DOMAIN}}
+        siteMonitor: *searxng
+    - OpenSearch Dashboards:
+        icon: opensearch.png
+        href: &opensearch https://db.lab.{{HOMEPAGE_VAR_BASE_DOMAIN}}
+        siteMonitor: *opensearch
+    - PostgreSQL:
+        icon: postgres.png
+        description: Database on db.lab.{{HOMEPAGE_VAR_BASE_DOMAIN}}
+- Infrastructure:
+    - Synology NAS:
+        icon: synology.png
+        href: https://nas.lab.{{HOMEPAGE_VAR_BASE_DOMAIN}}:5001
+    - Proxmox:
+        icon: proxmox.png
+        href: https://proxmox.lab.{{HOMEPAGE_VAR_BASE_DOMAIN}}:8006
+    - NFS:
+        icon: mdi-folder-network
+        description: Storage on nfs.lab.{{HOMEPAGE_VAR_BASE_DOMAIN}}
+    - Gluetun:
+        icon: gluetun.png
+        description: VPN proxy
+    - FlareSolverr:
+        icon: flaresolverr.png
+        description: Helper service for Prowlarr
+- Games:
+    - Minecraft:
+        icon: minecraft.png
+        widget:
+          type: minecraft
+          url: "udp://{{HOMEPAGE_VAR_MINECRAFT_STATUS_ADDRESS}}"
+          fields: ["status"]

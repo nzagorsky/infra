@@ -12,3 +12,4 @@ resources:
   - radarr.yaml
   - seerr.yaml
   - flaresolverr.yaml
+  - homepage
