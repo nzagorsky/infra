@@ -25,6 +25,11 @@ services:
       - "POSTGRES_PASSWORD=postgres"
     volumes:
       - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
 
   opensearch:
     image: opensearchproject/opensearch:3.10.0
@@ -59,6 +64,26 @@ services:
       - DISABLE_SECURITY_DASHBOARDS_PLUGIN=true
       - SERVER_HOST=0.0.0.0
 
+  redis:
+    image: redis:8.6.10-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -qx PONG"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  database-health:
+    image: ghcr.io/twin/gatus:v5.38.0
+    restart: unless-stopped
+    user: "65534:65534"
+    configs:
+      - source: database-health
+        target: /config/config.yaml
+
   caddy:
     image: ghcr.io/caddy-dns/cloudflare:v0.2.4
     container_name: caddy
@@ -85,6 +110,9 @@ volumes:
   opensearch_data:
     driver: local
     name: opensearch_data
+  redis_data:
+    driver: local
+    name: redis_data
   caddy_data:
     driver: local
     name: caddy_data
@@ -93,6 +121,40 @@ volumes:
     name: caddy_config
 
 configs:
+  database-health:
+    content: |
+      endpoints:
+        - name: postgres
+          group: databases
+          url: tcp://postgres:5432
+          interval: 30s
+          conditions:
+            - "[CONNECTED] == true"
+
+        - name: opensearch
+          group: databases
+          url: http://opensearch:9200/_cluster/health
+          interval: 30s
+          conditions:
+            - "[STATUS] == 200"
+            - "[BODY].status == any(green, yellow)"
+
+        - name: opensearch-dashboards
+          group: databases
+          url: http://opensearch-dashboards:5601/api/status?v8format=true
+          interval: 30s
+          conditions:
+            - "[STATUS] == 200"
+            - "[BODY].status.overall.level == available"
+
+        - name: redis
+          group: databases
+          url: tcp://redis:6379
+          interval: 30s
+          body: "PING\r\n"
+          conditions:
+            - "[CONNECTED] == true"
+            - "[BODY] == pat(+PONG*)"
   caddyfile:
     content: |
       {
@@ -105,5 +167,14 @@ configs:
           resolvers 1.1.1.1
         }
 
-        reverse_proxy opensearch-dashboards:5601
+        @database_health {
+          method GET HEAD
+          path /api/v1/endpoints/databases_*/health/badge.shields
+        }
+        handle @database_health {
+          reverse_proxy database-health:8080
+        }
+        handle {
+          reverse_proxy opensearch-dashboards:5601
+        }
       }

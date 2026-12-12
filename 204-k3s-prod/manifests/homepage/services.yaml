@@ -27,18 +27,43 @@
         icon: transmission.png
         href: &transmission https://transmission.home.{{HOMEPAGE_VAR_BASE_DOMAIN}}
         siteMonitor: *transmission
-- Search & Data:
+- Search:
     - SearXNG:
         icon: searxng.png
         href: &searxng https://search.home.{{HOMEPAGE_VAR_BASE_DOMAIN}}
         siteMonitor: *searxng
+- Databases:
+    - PostgreSQL:
+        icon: postgres.png
+        description: TCP availability
+        widget:
+          type: customapi
+          url: https://db.lab.{{HOMEPAGE_VAR_BASE_DOMAIN}}/api/v1/endpoints/databases_postgres/health/badge.shields
+          mappings: &databaseHealth
+            - field: message
+              label: Status
+    - OpenSearch:
+        icon: opensearch.png
+        description: Cluster health
+        widget:
+          type: customapi
+          url: https://db.lab.{{HOMEPAGE_VAR_BASE_DOMAIN}}/api/v1/endpoints/databases_opensearch/health/badge.shields
+          mappings: *databaseHealth
     - OpenSearch Dashboards:
         icon: opensearch.png
         href: &opensearch https://db.lab.{{HOMEPAGE_VAR_BASE_DOMAIN}}
         siteMonitor: *opensearch
-    - PostgreSQL:
-        icon: postgres.png
-        description: Database on db.lab.{{HOMEPAGE_VAR_BASE_DOMAIN}}
+        widget:
+          type: customapi
+          url: https://db.lab.{{HOMEPAGE_VAR_BASE_DOMAIN}}/api/v1/endpoints/databases_opensearch-dashboards/health/badge.shields
+          mappings: *databaseHealth
+    - Redis:
+        icon: redis.png
+        description: Redis PING
+        widget:
+          type: customapi
+          url: https://db.lab.{{HOMEPAGE_VAR_BASE_DOMAIN}}/api/v1/endpoints/databases_redis/health/badge.shields
+          mappings: *databaseHealth
 - Infrastructure:
     - Synology NAS:
         icon: synology.png
@@ -55,6 +80,7 @@
     - FlareSolverr:
         icon: flaresolverr.png
         description: Helper service for Prowlarr
+        siteMonitor: http://flaresolverr.media:8191/
 - Games:
     - Minecraft:
         icon: minecraft.png
