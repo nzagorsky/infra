@@ -2,7 +2,7 @@ services:
   restore-backup:
     container_name: "restore_mc"
     # Same image as mc, but any base image with bash and tar will work
-    image: itzg/mc-backup:2026.11.2
+    image: itzg/mc-backup:2026.12.0
     restart: "no"
     depends_on:
       - s3fs
@@ -13,7 +13,7 @@ services:
 
   backups:
     container_name: minecraft_backup
-    image: itzg/mc-backup:2026.11.2
+    image: itzg/mc-backup:2026.12.0
     depends_on:
       minecraft:
         condition: service_healthy
