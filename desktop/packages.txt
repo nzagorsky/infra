@@ -1,0 +1,6 @@
+cachyos-gaming-applications
+sunshine
+vulkan-radeon
+lib32-vulkan-radeon
+steam-devices
+ufw

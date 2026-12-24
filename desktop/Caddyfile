@@ -1,0 +1,28 @@
+{
+	admin off
+	auto_https disable_redirects
+	dynamic_dns {
+		provider cloudflare {env.CLOUDFLARE_DDNS_KEY}
+		domains {
+			{$BASE_DOMAIN} {$DESKTOP_RECORD}
+		}
+		ip_source interface {$INTERFACE}
+		include {$LAN}
+		versions ipv4
+		check_interval 5m
+	}
+}
+
+{$SUNSHINE_HOST} {
+	tls {
+		dns cloudflare {env.CLOUDFLARE_DDNS_KEY}
+	}
+
+	@outside not remote_ip {$LAN}
+	respond @outside 403
+	reverse_proxy https://127.0.0.1:47990 {
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
+}
