@@ -4,7 +4,7 @@
 	dynamic_dns {
 		provider cloudflare {env.CLOUDFLARE_DDNS_KEY}
 		domains {
-			{$BASE_DOMAIN} {$DESKTOP_RECORD}
+			{$BASE_DOMAIN} desktop.lab
 		}
 		ip_source interface {$INTERFACE}
 		include {$LAN}
@@ -13,7 +13,7 @@
 	}
 }
 
-{$SUNSHINE_HOST} {
+sunshine.lab.{$BASE_DOMAIN} {
 	tls {
 		dns cloudflare {env.CLOUDFLARE_DDNS_KEY}
 	}

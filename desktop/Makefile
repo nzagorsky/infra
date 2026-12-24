@@ -1,9 +1,4 @@
--include .env
-export DESKTOP_RECORD SUNSHINE_RECORD
-ifndef HOST
-$(error Set HOST in .env; see .env.example)
-endif
-
+HOST ?= $(notdir $(CURDIR)).local
 SSH_PATH = $(if $(INFRA_SSH_USER),$(INFRA_SSH_USER)@)$(HOST)
 
 .PHONY: init update check preflight

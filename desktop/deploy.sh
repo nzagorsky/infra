@@ -5,7 +5,6 @@ host=$2
 
 preflight() {
     : "${BASE_DOMAIN:?Set BASE_DOMAIN}"
-    : "${DESKTOP_RECORD:?Set DESKTOP_RECORD in .env}" "${SUNSHINE_RECORD:?Set SUNSHINE_RECORD in .env}"
     local tools=(ssh curl)
     if [[ $action == check ]]; then
         tools+=(dig)
@@ -49,8 +48,8 @@ cloudflare() {
 
 network=$(preflight)
 read -r ip iface lan <<< "$network"
-name="$SUNSHINE_RECORD.$BASE_DOMAIN"
-target="$DESKTOP_RECORD.$BASE_DOMAIN"
+name="sunshine.lab.$BASE_DOMAIN"
+target="desktop.lab.$BASE_DOMAIN"
 if [[ $action == check ]]; then
     exec bash check.sh "$host" "$ip" "$target" "$name"
 fi
@@ -68,8 +67,7 @@ echo "Preflight OK"
 dir=$(ssh -4 "$host" mktemp -d)
 trap 'ssh -4 "$host" "rm -rf -- $dir"' EXIT
 scp -4q init.sh sunshine.sh packages.txt Caddyfile caddy.service "$host:$dir/"
-printf '%s\n' "BASE_DOMAIN=$BASE_DOMAIN" "CLOUDFLARE_DDNS_KEY=$CLOUDFLARE_DDNS_KEY" \
-    "DESKTOP_RECORD=$DESKTOP_RECORD" "SUNSHINE_HOST=$name" |
+printf 'BASE_DOMAIN=%s\nCLOUDFLARE_DDNS_KEY=%s\n' "$BASE_DOMAIN" "$CLOUDFLARE_DDNS_KEY" |
     ssh -4 "$host" "cat > $dir/caddy.env"
 ssh -4t "$host" "cd $dir && su -s /bin/bash root init.sh $action $iface $lan && bash sunshine.sh"
 
