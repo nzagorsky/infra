@@ -1,4 +1,5 @@
 cachyos-gaming-applications
+faugus-launcher
 sunshine
 vulkan-radeon
 lib32-vulkan-radeon

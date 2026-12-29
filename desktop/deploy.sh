@@ -30,10 +30,12 @@ if [[ ${#routes[@]} != 1 || $src != "$server" || ! -e /sys/class/net/$iface/devi
     exit 1
 fi
 if [[ $1 != check ]]; then
-    for tool in su pacman curl systemctl mktemp; do
+    for tool in su pacman curl systemctl mktemp kwriteconfig6 kreadconfig6 busctl; do
         command -v "$tool" >/dev/null || { echo "Missing remote tool: $tool" >&2; exit 1; }
     done
     systemctl is-active --quiet ufw || { echo "UFW must be active before provisioning" >&2; exit 1; }
+    systemctl is-enabled --quiet plasmalogin && [[ -f /usr/share/wayland-sessions/plasma.desktop ]] ||
+        { echo "Expected Plasma Login Manager and Plasma Wayland" >&2; exit 1; }
 fi
 echo "$server $iface $lan"
 EOF
@@ -66,10 +68,10 @@ echo "Preflight OK"
 
 dir=$(ssh -4 "$host" mktemp -d)
 trap 'ssh -4 "$host" "rm -rf -- $dir"' EXIT
-scp -4q init.sh sunshine.sh packages.txt Caddyfile caddy.service "$host:$dir/"
+scp -4q init.sh kde.sh sunshine.sh packages.txt Caddyfile caddy.service "$host:$dir/"
 printf 'BASE_DOMAIN=%s\nCLOUDFLARE_DDNS_KEY=%s\n' "$BASE_DOMAIN" "$CLOUDFLARE_DDNS_KEY" |
     ssh -4 "$host" "cat > $dir/caddy.env"
-ssh -4t "$host" "cd $dir && su -s /bin/bash root init.sh $action $iface $lan && bash sunshine.sh"
+ssh -4t "$host" "cd $dir && su -s /bin/bash root init.sh $action $iface $lan \"\$(id -un)\" && bash kde.sh desktop && bash sunshine.sh"
 
 if [[ $records == '[]' ]]; then
     cloudflare "/$zone/dns_records" --json \

@@ -7,6 +7,7 @@ ui=$4
 status=0
 
 ssh -4 "$1" 'xargs pacman -Q' < packages.txt || status=1
+ssh -4 "$1" 'bash -s -- check' < kde.sh || status=1
 ssh -4 "$1" 'bash -s' <<'EOF' || status=1
 status=0
 service() {

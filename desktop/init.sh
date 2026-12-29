@@ -41,3 +41,4 @@ if [[ -n $changes ]]; then
     systemctl try-restart caddy
 fi
 systemctl enable --now caddy
+bash kde.sh login "$4"
