@@ -15,10 +15,6 @@
         icon: radarr.png
         href: &radarr https://radarr.home.{{HOMEPAGE_VAR_BASE_DOMAIN}}
         siteMonitor: *radarr
-    - Lidarr:
-        icon: lidarr.png
-        href: &lidarr https://lidarr.home.{{HOMEPAGE_VAR_BASE_DOMAIN}}
-        siteMonitor: *lidarr
     - Prowlarr:
         icon: prowlarr.png
         href: &prowlarr https://prowlarr.home.{{HOMEPAGE_VAR_BASE_DOMAIN}}

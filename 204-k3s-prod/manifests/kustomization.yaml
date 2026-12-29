@@ -8,7 +8,6 @@ resources:
   - searxng.yaml
   - sonarr.yaml
   - prowlarr.yaml
-  - lidarr.yaml
   - radarr.yaml
   - seerr.yaml
   - flaresolverr.yaml
